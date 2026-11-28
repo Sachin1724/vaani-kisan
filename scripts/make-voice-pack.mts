@@ -1,22 +1,24 @@
-// Builds public/voice/: one WAV for every line the demo can say in Odia, in one saved voice, so the
+// Builds public/voice/: one WAV for every line the demo can say in a language, in one saved voice, so the
 // public app speaks without Vaani Studio. Run on a machine where the Studio is running:
-//   npx tsx scripts/make-voice-pack.mts sachin "Sachin"
+//   npx tsx scripts/make-voice-pack.mts sachin "Sachin" [or|hi|en]
 // Files are named by a hash of the spoken text, the same key the app looks up at run time.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
-import kitJson from "../src/data/languages/numbers.or.json";
+import orKit from "../src/data/languages/numbers.or.json";
+import hiKit from "../src/data/languages/numbers.hi.json";
+import enKit from "../src/data/languages/numbers.en.json";
 import { MESSAGE_IDS } from "../src/domain/messages/catalogue";
 import { numberKitSchema, spokenText } from "../src/domain/messages/spoken";
 import { resultUtterance, createPaymentLookup } from "../src/domain/payments/paymentService";
 import { DEMO_FARMERS } from "../src/repositories/farmer-repository";
 import type { Utterance } from "../src/types";
 
-const [voice = "sachin", name = "Sachin"] = process.argv.slice(2);
-const language = "or" as const;
+const [voice = "sachin", name = "Sachin", lang = "or"] = process.argv.slice(2);
+const language = lang as "or" | "hi" | "en";
 const studio = process.env.VAANI_STUDIO_URL ?? "http://127.0.0.1:8788";
-const kit = numberKitSchema.parse(kitJson);
+const kit = numberKitSchema.parse({ or: orKit, hi: hiKit, en: enKit }[language]);
 const out = path.join("public", "voice", voice, language);
 
 // Every utterance the demo data can produce: fixed lines, each status line per scheme, each demo
@@ -41,7 +43,13 @@ for (const utt of utterances) {
   const res = await fetch(`${studio}/api/service/speak`, {
     method: "POST",
     headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-    body: JSON.stringify({ text, speaker: voice, language: "ory" }),
+    body: JSON.stringify({
+      text,
+      speaker: voice,
+      language: language === "or" ? "ory" : language,
+      speed: 1.06,
+      mood: "happy",
+    }),
   });
   if (!res.ok) throw new Error(`${utt.messageId}: Studio returned ${res.status}`);
   await writeFile(path.join(out, `${hash}.wav`), Buffer.from(await res.arrayBuffer()));

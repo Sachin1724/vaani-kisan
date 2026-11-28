@@ -1,0 +1,94 @@
+{
+  "code": "hi",
+  "displayName": "Hindi",
+  "nativeName": "हिन्दी",
+  "script": "",
+  "voiceVariant": "standard",
+  "reviewStatus": "draft",
+  "reviewer": null,
+  "reviewDate": null,
+  "wordedBy": "ai",
+  "limitations": "Worded by AI (Gemini) from the English meaning, then frozen here so Hindi works without a key. Needs review by a Hindi speaker.",
+  "schemes": {
+    "national": "पीएम-किसान",
+    "state": "सीएम-किसान"
+  },
+  "messages": {
+    "M01": {
+      "text": "नमस्ते, मैं वाणी हूँ। अपने किसान के पैसे के बारे में पूछिए।",
+      "english": "Hello, I'm Vaani. Ask about your Kisan money."
+    },
+    "M02": {
+      "text": "आपके फ़ोन पर 4 अंकों का कोड आया है। कृपया वो नंबर बोलिए।",
+      "english": "A 4-digit code came to your phone. Please say the number."
+    },
+    "M03": {
+      "text": "आपने बोला {digits}। क्या यह सही है? हाँ या ना कहिए।",
+      "english": "You said {digits}. Is that right? Say yes or no."
+    },
+    "M04": {
+      "text": "{scheme} के ₹{amount} आपके बैंक खाते में {date} को आ गए हैं।[[ खाता नंबर के आख़िरी अंक {bank} हैं।]]",
+      "english": "₹{amount} from {scheme} reached your bank account on {date}.[[ Account ending {bank}.]]"
+    },
+    "M05": {
+      "text": "आपकी {scheme} की किश्त रुकी हुई है क्योंकि eKYC नहीं हुआ है। अपना आधार कार्ड और यह फ़ोन पास के सेवा केंद्र ले जाएँ।",
+      "english": "Your {scheme} payment is on hold because eKYC is not done. Take your Aadhaar card and this phone to the nearest service centre."
+    },
+    "M06": {
+      "text": "आपकी {scheme} की किश्त रुकी हुई है क्योंकि ज़मीन का रिकॉर्ड जाँचा नहीं गया है। अपने ज़मीन के कागज़ात ब्लॉक कृषि कार्यालय ले जाएँ।",
+      "english": "Your {scheme} payment is on hold because your land record is not verified. Take your land papers to the block agriculture office."
+    },
+    "M07": {
+      "text": "आपकी {scheme} की किश्त रुकी हुई है क्योंकि आपका बैंक खाता आधार से लिंक नहीं है। अपना आधार कार्ड और पासबुक अपने बैंक ले जाएँ।",
+      "english": "Your {scheme} payment is on hold because your bank account is not linked to Aadhaar. Take your Aadhaar card and passbook to your bank."
+    },
+    "M08": {
+      "text": "{scheme} की अगली किश्त अभी जारी नहीं हुई है।",
+      "english": "The next {scheme} instalment has not been released yet."
+    },
+    "M09": {
+      "text": "इस नंबर से कोई किसान पंजीकरण नहीं मिला। कृपया अपने आधार से जुड़े फ़ोन नंबर से कॉल करें।",
+      "english": "No Kisan registration was found for this number. Please call from your Aadhaar-linked phone number."
+    },
+    "M10": {
+      "text": "क्या अगली किश्त आने पर आपको फ़ोन करने का अनुरोध दर्ज कर लें? हाँ या ना बोलिए।",
+      "english": "Shall we save a request to call you about the next payment? Say yes or no."
+    },
+    "M11": {
+      "text": "माफ़ कीजिएगा, मुझे साफ़ सुनाई नहीं दिया। फ़ोन पास लाकर फिर से बोलिए।",
+      "english": "Sorry, I didn't hear clearly. Hold the phone close and say it again."
+    },
+    "M12": {
+      "text": "आप बटन दबाकर भी जवाब दे सकते हैं: हाँ के लिए 1 दबाएँ, ना के लिए 2 दबाएँ।",
+      "english": "You can also answer with the buttons: press 1 for yes, 2 for no."
+    },
+    "M13": {
+      "text": "मैं केवल आपके किसान भुगतान की स्थिति बता सकती हूँ।",
+      "english": "I can only tell you your Kisan payment status."
+    },
+    "M14": {
+      "text": "धन्यवाद, अपना ध्यान रखिएगा।",
+      "english": "Thank you, take care."
+    },
+    "M15": {
+      "text": "भुगतान की जानकारी अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर कॉल करें।",
+      "english": "Payment information is not available right now. Please call again later."
+    },
+    "M16": {
+      "text": "वह कोड मेल नहीं खा रहा है। कृपया फिर से बोलिए।",
+      "english": "That code doesn't match. Please say it again."
+    },
+    "M17": {
+      "text": "कोड की पुष्टि नहीं हो सकी। कृपया थोड़ी देर बाद फिर कॉल करें।",
+      "english": "The code couldn't be verified. Please call again later."
+    },
+    "M18": {
+      "text": "आपको दोबारा कॉल करने का अनुरोध दर्ज कर लिया गया है।",
+      "english": "Your callback request is saved."
+    },
+    "M19": {
+      "text": "माफ़ कीजिएगा, मुझे आपकी आवाज़ अभी भी नहीं आ रही है। कृपया किसी शांत जगह से फिर से कॉल करें।",
+      "english": "Sorry, I still can't hear you. Please call again from a quieter place."
+    }
+  }
+}

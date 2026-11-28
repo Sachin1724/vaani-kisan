@@ -12,7 +12,9 @@ const WORDS: Record<string, string> = {
   "ସାତ": "7", sata: "7", saat: "7", sat: "7",
   "ଆଠ": "8", atha: "8", aath: "8", aat: "8",
   "ନଅ": "9", naa: "9", nau: "9", nao: "9",
-  // Hindi
+  // Hindi (Devanagari and romanised)
+  "शून्य": "0", "एक": "1", "दो": "2", "तीन": "3", "चार": "4", "पाँच": "5", "पांच": "5", "छह": "6", "छः": "6",
+  "सात": "7", "आठ": "8", "नौ": "9",
   sifar: "0", ek: "1", do: "2", teen: "3",
   // English
   zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9",

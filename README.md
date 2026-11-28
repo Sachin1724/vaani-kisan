@@ -67,8 +67,9 @@ npx tsx scripts/check-voice-pack.mts http://localhost:3000   # every line of a d
 ## Language status
 
 - **Odia (standard):** all 19 lines written; native-speaker review pending. Voice pack covers every demo line.
+- **Hindi and English (India):** all 19 lines written, with spoken numbers; review pending. Voice pack covers every demo line.
 - **Sambalpuri:** no hand-written text yet (ADR-007). With a Gemini key the lines are AI-worded and labelled; otherwise the app says the text is unavailable instead of falling back to standard Odia.
-- **12 more languages:** AI-worded at run time when a key is set.
+- **10 more languages:** AI-worded at run time when a key is set.
 
 ## Docs
 

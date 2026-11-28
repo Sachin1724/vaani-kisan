@@ -1,0 +1,94 @@
+{
+  "code": "en",
+  "displayName": "English (India)",
+  "nativeName": "English",
+  "script": "",
+  "voiceVariant": "standard",
+  "reviewStatus": "draft",
+  "reviewer": null,
+  "reviewDate": null,
+  "wordedBy": "team",
+  "limitations": "Written by the development team.",
+  "schemes": {
+    "national": "PM-KISAN",
+    "state": "CM-KISAN"
+  },
+  "messages": {
+    "M01": {
+      "text": "Hello, I'm Vaani. Ask about your Kisan money.",
+      "english": "Hello, I'm Vaani. Ask about your Kisan money."
+    },
+    "M02": {
+      "text": "A 4-digit code came to your phone. Please say the number.",
+      "english": "A 4-digit code came to your phone. Please say the number."
+    },
+    "M03": {
+      "text": "You said {digits}. Is that right? Say yes or no.",
+      "english": "You said {digits}. Is that right? Say yes or no."
+    },
+    "M04": {
+      "text": "₹{amount} from {scheme} reached your bank account on {date}.[[ Account ending {bank}.]]",
+      "english": "₹{amount} from {scheme} reached your bank account on {date}.[[ Account ending {bank}.]]"
+    },
+    "M05": {
+      "text": "Your {scheme} payment is on hold because eKYC is not done. Take your Aadhaar card and this phone to the nearest service centre.",
+      "english": "Your {scheme} payment is on hold because eKYC is not done. Take your Aadhaar card and this phone to the nearest service centre."
+    },
+    "M06": {
+      "text": "Your {scheme} payment is on hold because your land record is not verified. Take your land papers to the block agriculture office.",
+      "english": "Your {scheme} payment is on hold because your land record is not verified. Take your land papers to the block agriculture office."
+    },
+    "M07": {
+      "text": "Your {scheme} payment is on hold because your bank account is not linked to Aadhaar. Take your Aadhaar card and passbook to your bank.",
+      "english": "Your {scheme} payment is on hold because your bank account is not linked to Aadhaar. Take your Aadhaar card and passbook to your bank."
+    },
+    "M08": {
+      "text": "The next {scheme} instalment has not been released yet.",
+      "english": "The next {scheme} instalment has not been released yet."
+    },
+    "M09": {
+      "text": "No Kisan registration was found for this number. Please call from your Aadhaar-linked phone number.",
+      "english": "No Kisan registration was found for this number. Please call from your Aadhaar-linked phone number."
+    },
+    "M10": {
+      "text": "Shall we save a request to call you about the next payment? Say yes or no.",
+      "english": "Shall we save a request to call you about the next payment? Say yes or no."
+    },
+    "M11": {
+      "text": "Sorry, I didn't hear clearly. Hold the phone close and say it again.",
+      "english": "Sorry, I didn't hear clearly. Hold the phone close and say it again."
+    },
+    "M12": {
+      "text": "You can also answer with the buttons: press 1 for yes, 2 for no.",
+      "english": "You can also answer with the buttons: press 1 for yes, 2 for no."
+    },
+    "M13": {
+      "text": "I can only tell you your Kisan payment status.",
+      "english": "I can only tell you your Kisan payment status."
+    },
+    "M14": {
+      "text": "Thank you, take care.",
+      "english": "Thank you, take care."
+    },
+    "M15": {
+      "text": "Payment information is not available right now. Please call again later.",
+      "english": "Payment information is not available right now. Please call again later."
+    },
+    "M16": {
+      "text": "That code doesn't match. Please say it again.",
+      "english": "That code doesn't match. Please say it again."
+    },
+    "M17": {
+      "text": "The code couldn't be verified. Please call again later.",
+      "english": "The code couldn't be verified. Please call again later."
+    },
+    "M18": {
+      "text": "Your callback request is saved.",
+      "english": "Your callback request is saved."
+    },
+    "M19": {
+      "text": "Sorry, I still can't hear you. Please call again from a quieter place.",
+      "english": "Sorry, I still can't hear you. Please call again from a quieter place."
+    }
+  }
+}

@@ -49,6 +49,9 @@ describe("digit normaliser", () => {
     ["char saat do nau", "4729"],
     ["four seven two nine", "4729"],
     ["mo code holo 4 7 2 9", "4729"],
+    ["चार सात दो नौ", "4729"],
+    ["teen aath ek chhah", "3816"],
+    ["three eight one six", "3816"],
   ])("%s -> %s", (text, digits) => {
     expect(normaliseDigits(text)).toEqual({ ok: true, digits });
   });

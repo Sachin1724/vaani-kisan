@@ -27,12 +27,21 @@ describe("AI wording is only used when it cannot change a fact", () => {
   });
 
   it("fills record values locally into AI wording", () => {
-    const ai: AiPhrasing = { messages: { M04: "{scheme} के ₹{amount} {date} को आ गए।[[ खाता {bank}।]]" }, schemes: { national: "पीएम-किसान", state: "सीएम-किसान" } };
-    const m = renderMessage({ messageId: "M04", params: { schemeId: "national", amount: "2000", date: "2026-11-03", bank: "5678" } }, "hi", ai);
+    const ai: AiPhrasing = { messages: { M04: "{scheme} இல் ₹{amount} {date} அன்று வந்தது.[[ கணக்கு {bank}.]]" }, schemes: { national: "பிஎம்-கிசான்", state: "சிஎம்-கிசான்" } };
+    const m = renderMessage({ messageId: "M04", params: { schemeId: "national", amount: "2000", date: "2026-11-03", bank: "5678" } }, "ta", ai);
     expect(m.aiPhrased).toBe(true);
-    expect(m.text).toContain("पीएम-किसान के ₹2,000");
+    expect(m.text).toContain("பிஎம்-கிசான் இல் ₹2,000");
     expect(m.text).toContain("2026");
-    expect(m.text).toContain("खाता 5678");
+    expect(m.text).toContain("கணக்கு 5678");
+  });
+
+  it("Hindi and English work with no key: frozen packs, Hindi labelled as AI-worded", () => {
+    const hi = renderMessage({ messageId: "M01" }, "hi");
+    expect(hi.text).toMatch(/[ऀ-ॿ]/);
+    expect(hi.aiPhrased).toBe(true);
+    const en = renderMessage({ messageId: "M01" }, "en");
+    expect(en.text).toBe("Hello, I'm Vaani. Ask about your Kisan money.");
+    expect(en.aiPhrased).toBe(false);
   });
 
   it("without AI wording a language with no written text shows nothing, not Odia", () => {

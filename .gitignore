@@ -43,3 +43,12 @@ next-env.d.ts
 # saved-voice audio of fixed lines (regenerated on demand)
 /.cache/
 !.env.example
+
+# local video build (published to YouTube, not the repo)
+/brag-output*/
+
+# local demo tooling (not part of the app)
+/.agents/
+/.claude/
+skills-lock.json
+openscreen-demo-plan.md

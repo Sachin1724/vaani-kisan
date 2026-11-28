@@ -1,6 +1,8 @@
 import { z } from "zod";
 import orPack from "@/data/languages/or.json";
 import sambalpuriPack from "@/data/languages/or-sambalpuri.json";
+import hindiPack from "@/data/languages/hi.json";
+import englishPack from "@/data/languages/en.json";
 import audioManifest from "@/data/audio-manifest.json";
 import { LANGUAGES, LANGUAGE_BY_CODE } from "@/data/languages/registry";
 import type { LanguageCode, LanguagePack, MessageId, ReviewStatus, Utterance } from "@/types";
@@ -20,6 +22,7 @@ const packSchema = z.object({
   reviewStatus: z.enum(["draft", "reviewed", "approved"]),
   reviewer: z.string().nullable(),
   reviewDate: z.string().nullable(),
+  wordedBy: z.enum(["team", "ai"]).optional(), // "ai": machine wording frozen into the pack, shown as such
   limitations: z.string(),
   schemes: z.object({ national: z.string(), state: z.string() }),
   // every pack must cover every message ID: a missing line is a build error, not a silent gap
@@ -50,6 +53,8 @@ function emptyPack(code: LanguageCode): LanguagePack {
 export const LANGUAGE_PACKS = Object.fromEntries(LANGUAGES.map((l) => [l.code, emptyPack(l.code)])) as Record<LanguageCode, LanguagePack>;
 LANGUAGE_PACKS.or = odia;
 LANGUAGE_PACKS["or-sambalpuri"] = packSchema.parse(sambalpuriPack) as LanguagePack;
+LANGUAGE_PACKS.hi = packSchema.parse(hindiPack) as LanguagePack;
+LANGUAGE_PACKS.en = packSchema.parse(englishPack) as LanguagePack;
 
 export const LANGUAGE_CODES = LANGUAGES.map((l) => l.code) as LanguageCode[];
 export const hasWrittenText = (language: LanguageCode) => LANGUAGE_PACKS[language].messages.M01.text !== null;
@@ -152,7 +157,7 @@ export function renderMessage(utt: Utterance, language: LanguageCode, ai?: AiPhr
     text: msg.text !== null
       ? fill(msg.text, localParams(language, utt.params))
       : aiText ? fill(aiText, localParams(language, utt.params, ai!.schemes)) : null,
-    aiPhrased: Boolean(aiText),
+    aiPhrased: Boolean(aiText) || (msg.text !== null && pack.wordedBy === "ai"),
     english: fill(msg.english, englishParams(utt.params)),
     // recordings are fixed sentences; a line with record values (amount, date, code) can't be a fixed clip
     audioPath: hasAudio ? `/audio/${language}/${utt.messageId}.wav` : null,

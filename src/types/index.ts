@@ -46,6 +46,7 @@ export type LanguagePack = {
   reviewStatus: ReviewStatus;
   reviewer: string | null;
   reviewDate: string | null;
+  wordedBy?: "team" | "ai";
   limitations: string;
   schemes: { national: string; state: string };
   messages: Record<MessageId, PackMessage>;
