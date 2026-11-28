@@ -84,3 +84,7 @@ src/app/api/               API routes (docs/API_CONTRACTS.md)
 src/components/            phone, conversation, demo inspector
 public/voice/              voice pack
 ```
+
+## Licence
+
+MIT. See [`LICENSE`](LICENSE).
