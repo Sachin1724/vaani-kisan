@@ -1,0 +1,33 @@
+{
+  "code": "or",
+  "displayName": "Odia (standard)",
+  "nativeName": "ଓଡ଼ିଆ",
+  "script": "Odia",
+  "voiceVariant": "standard",
+  "reviewStatus": "draft",
+  "reviewer": null,
+  "reviewDate": null,
+  "limitations": "Drafted by the development team; every line needs native-speaker review before a public demo. No recorded audio yet.",
+  "schemes": { "national": "ପିଏମ୍-କିଷାନ", "state": "ସିଏମ୍-କିଷାନ" },
+  "messages": {
+    "M01": { "text": "ନମସ୍କାର, ମୁଁ ବାଣୀ। ଆପଣଙ୍କ କିଷାନ ଟଙ୍କା ବିଷୟରେ ପଚାରନ୍ତୁ।", "english": "Hello, I'm Vaani. Ask about your Kisan money." },
+    "M02": { "text": "ଆପଣଙ୍କ ଫୋନକୁ ଚାରି ଅଙ୍କର ଏକ କୋଡ୍ ଆସିଛି। ଦୟାକରି ସେହି ନମ୍ବର କୁହନ୍ତୁ।", "english": "A 4-digit code came to your phone. Please say the number." },
+    "M03": { "text": "ଆପଣ କହିଲେ {digits}। ଠିକ୍ ତ? ହଁ କିମ୍ବା ନା କୁହନ୍ତୁ।", "english": "You said {digits}. Is that right? Say yes or no." },
+    "M04": { "text": "{scheme}ର ₹{amount} {date}ରେ ଆପଣଙ୍କ ବ୍ୟାଙ୍କ ଖାତାରେ ଜମା ହୋଇଛି।[[ ଖାତାର ଶେଷ ଚାରି ଅଙ୍କ {bank}।]]", "english": "₹{amount} from {scheme} reached your bank account on {date}.[[ Account ending {bank}.]]" },
+    "M05": { "text": "{scheme} ଟଙ୍କା ଅଟକି ରହିଛି, କାରଣ ଆପଣଙ୍କ ଇ-କେୱାଇସି ହୋଇନାହିଁ। ଆଧାର କାର୍ଡ ଓ ଏହି ଫୋନ ନେଇ ନିକଟସ୍ଥ ସେବା କେନ୍ଦ୍ରକୁ ଯାଆନ୍ତୁ।", "english": "Your {scheme} payment is on hold because eKYC is not done. Take your Aadhaar card and this phone to the nearest service centre." },
+    "M06": { "text": "{scheme} ଟଙ୍କା ଅଟକି ରହିଛି, କାରଣ ଆପଣଙ୍କ ଜମି ବିବରଣୀ ଯାଞ୍ଚ ହୋଇନାହିଁ। ଜମି ପଟ୍ଟା ନେଇ ବ୍ଲକ କୃଷି ଅଫିସକୁ ଯାଆନ୍ତୁ।", "english": "Your {scheme} payment is on hold because your land record is not verified. Take your land papers to the block agriculture office." },
+    "M07": { "text": "{scheme} ଟଙ୍କା ଅଟକି ରହିଛି, କାରଣ ଆପଣଙ୍କ ବ୍ୟାଙ୍କ ଖାତା ଆଧାର ସହ ଯୋଡ଼ା ହୋଇନାହିଁ। ଆଧାର କାର୍ଡ ଓ ପାସବୁକ ନେଇ ଆପଣଙ୍କ ବ୍ୟାଙ୍କକୁ ଯାଆନ୍ତୁ।", "english": "Your {scheme} payment is on hold because your bank account is not linked to Aadhaar. Take your Aadhaar card and passbook to your bank." },
+    "M08": { "text": "{scheme}ର ପରବର୍ତ୍ତୀ କିସ୍ତି ଏପର୍ଯ୍ୟନ୍ତ ଛଡ଼ାଯାଇନାହିଁ।", "english": "The next {scheme} instalment has not been released yet." },
+    "M09": { "text": "ଏହି ନମ୍ବରରେ କୌଣସି କିଷାନ ରେଜିଷ୍ଟ୍ରେସନ ମିଳିଲା ନାହିଁ। ଆଧାର ସହ ଯୋଡ଼ା ଫୋନ ନମ୍ବରରୁ ଫୋନ କରନ୍ତୁ।", "english": "No Kisan registration was found for this number. Please call from your Aadhaar-linked phone number." },
+    "M10": { "text": "ପରବର୍ତ୍ତୀ ଟଙ୍କା ବିଷୟରେ ଆମେ ଆପଣଙ୍କୁ ଫୋନ କରିବା ପାଇଁ ଅନୁରୋଧ ସେଭ୍ କରିବୁ କି? ହଁ କିମ୍ବା ନା କୁହନ୍ତୁ।", "english": "Shall we save a request to call you about the next payment? Say yes or no." },
+    "M11": { "text": "କ୍ଷମା କରିବେ, ମୁଁ ଠିକ୍ ଶୁଣିପାରିଲି ନାହିଁ। ଫୋନଟି ପାଖରେ ରଖି ପୁଣି କୁହନ୍ତୁ।", "english": "Sorry, I didn't hear clearly. Hold the phone close and say it again." },
+    "M12": { "text": "ଆପଣ ବଟନ ଦବାଇ ମଧ୍ୟ ଉତ୍ତର ଦେଇପାରିବେ। ହଁ ପାଇଁ ୧, ନା ପାଇଁ ୨ ଦବାନ୍ତୁ।", "english": "You can also answer with the buttons: press 1 for yes, 2 for no." },
+    "M13": { "text": "ମୁଁ କେବଳ କିଷାନ ଟଙ୍କାର ସ୍ଥିତି କହିପାରିବି।", "english": "I can only tell you your Kisan payment status." },
+    "M14": { "text": "ଧନ୍ୟବାଦ, ଭଲରେ ରୁହନ୍ତୁ।", "english": "Thank you, take care." },
+    "M15": { "text": "ଏବେ ଟଙ୍କାର ତଥ୍ୟ ମିଳୁନାହିଁ। ଦୟାକରି ପରେ ପୁଣି ଫୋନ କରନ୍ତୁ।", "english": "Payment information is not available right now. Please call again later." },
+    "M16": { "text": "ଏହି କୋଡ୍ ମେଳ ଖାଉନାହିଁ। ଦୟାକରି ପୁଣି କୁହନ୍ତୁ।", "english": "That code doesn't match. Please say it again." },
+    "M17": { "text": "କୋଡ୍ ଯାଞ୍ଚ ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ପରେ ପୁଣି ଫୋନ କରନ୍ତୁ।", "english": "The code couldn't be verified. Please call again later." },
+    "M18": { "text": "ଆପଣଙ୍କ ଅନୁରୋଧ ସେଭ୍ ହୋଇଛି।", "english": "Your callback request is saved." },
+    "M19": { "text": "କ୍ଷମା କରିବେ, ମୁଁ ଏବେ ବି ଶୁଣିପାରୁନାହିଁ। ଦୟାକରି ଚୁପ୍ ଜାଗାରୁ ପୁଣି ଫୋନ କରନ୍ତୁ।", "english": "Sorry, I still can't hear you. Please call again from a quieter place." }
+  }
+}

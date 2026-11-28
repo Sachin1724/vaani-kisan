@@ -1,0 +1,40 @@
+{
+  "voices": [
+    {
+      "id": "sachin",
+      "name": "Sachin (voice pack)",
+      "languages": {
+        "or": [
+          "edc7434b346ce29c319435b9",
+          "bb35ee12e4b598b7f8951a2a",
+          "9dac13d1592b510fab1d4006",
+          "d51ce750d7e3095c0a27c9f2",
+          "5f68fba8fe9880c6e6e8b076",
+          "1be83cbaa3c00b568fe6f886",
+          "ea937a8c0ec25c303bcd881b",
+          "a371b91a722601760ba170e6",
+          "cd79f8eb76038bcf239426cd",
+          "fb863c63c10457ff7dfdc34b",
+          "4fc6a56cdcd5979d568339a3",
+          "4f2984c2d816aa8075f09e29",
+          "e7369e1220f618d9bb6dce77",
+          "5d1f16496f2a8240a772e53c",
+          "dbab6af94d2ff7ee3e44cd95",
+          "f2a7f0d9f6e3f6e84c2044e8",
+          "81f6537d25a72d5d9f7deb64",
+          "01c37e867d267edc91a6160c",
+          "95f08dadd110ef2608f02746",
+          "9000f16e3452baff4cdd3fcd",
+          "6c41cf2ac46a26d6c5479a9c",
+          "37779bea4776f46dad90091e",
+          "4fcdf91d0476231d1df2f1de",
+          "5053fe7f23dd96a207847076",
+          "d54c842de16ccdc7c4ce57b4",
+          "bd961ddd1e1055c5c140984f",
+          "affccf0f319ccfb707e198fc",
+          "dda29da3cbdd9a1524765d64"
+        ]
+      }
+    }
+  ]
+}

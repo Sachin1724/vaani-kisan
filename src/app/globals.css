@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Vaani palette (shared with the Vaani site and Studio): cream ground, ink text, steel accent.
+   Every text pairing here is at least 4.5:1. */
+@theme {
+  --color-cream: #F5EFE6;
+  --color-surface: #FFFDF9;
+  --color-sunk: #EFE8DD;
+  --color-line: rgb(30 42 54 / 0.12);
+  --color-ink: #1E2A36;
+  --color-ink-2: #4A5663;
+  --color-ink-3: #58636E;
+  --color-steel: #7895B2;
+  --color-steel-ink: #44617C;
+  --color-ok: #2F6B4F;
+  --color-ok-bg: #E2EDE6;
+  --color-warn: #8A5A10;
+  --color-warn-bg: #F6EBD3;
+  --color-danger: #B3261E;
+  --color-danger-bg: #F7E3E1;
+  --font-sans: var(--font-inter), var(--font-oriya), system-ui, sans-serif;
+  --font-odia: var(--font-oriya), var(--font-inter), sans-serif;
+}
+
+html { color-scheme: light; }
+body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); }
+
+/* Visible focus everywhere, never removed without a replacement */
+:focus-visible { outline: 2px solid var(--color-steel-ink); outline-offset: 2px; }
+button:not(:disabled), [role="button"], select, summary, label[for] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

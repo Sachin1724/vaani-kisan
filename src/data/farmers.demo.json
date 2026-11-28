@@ -1,0 +1,55 @@
+[
+  {
+    "id": "demo-farmer-001",
+    "displayName": "Demo Farmer A",
+    "demoPhone": "TEST-0001",
+    "district": "Bargarh (demo)",
+    "state": "Odisha",
+    "preferredLanguage": "or-sambalpuri",
+    "demoOtp": "4729",
+    "nationalScheme": { "schemeId": "national", "schemeName": "PM-KISAN (demo record)", "status": "EKYC_PENDING" },
+    "stateScheme": { "schemeId": "state", "schemeName": "CM-KISAN (demo record)", "status": "PAID", "amount": 2000, "paidAt": "2026-10-14", "bankLast4": "1234" }
+  },
+  {
+    "id": "demo-farmer-002",
+    "displayName": "Demo Farmer B",
+    "demoPhone": "TEST-0002",
+    "district": "Cuttack (demo)",
+    "state": "Odisha",
+    "preferredLanguage": "or",
+    "demoOtp": "3816",
+    "nationalScheme": { "schemeId": "national", "schemeName": "PM-KISAN (demo record)", "status": "PAID", "amount": 2000, "paidAt": "2026-11-03", "bankLast4": "5678" },
+    "stateScheme": { "schemeId": "state", "schemeName": "CM-KISAN (demo record)", "status": "NOT_RELEASED" }
+  },
+  {
+    "id": "demo-farmer-003",
+    "displayName": "Demo Farmer C",
+    "demoPhone": "TEST-0003",
+    "district": "Kalahandi (demo)",
+    "state": "Odisha",
+    "preferredLanguage": "or-sambalpuri",
+    "demoOtp": "5092",
+    "nationalScheme": { "schemeId": "national", "schemeName": "PM-KISAN (demo record)", "status": "LAND_PENDING" }
+  },
+  {
+    "id": "demo-farmer-004",
+    "displayName": "Demo Farmer D",
+    "demoPhone": "TEST-0004",
+    "district": "Koraput (demo)",
+    "state": "Odisha",
+    "preferredLanguage": "or",
+    "demoOtp": "6640",
+    "nationalScheme": { "schemeId": "national", "schemeName": "PM-KISAN (demo record)", "status": "AADHAAR_BANK_PENDING" },
+    "stateScheme": { "schemeId": "state", "schemeName": "CM-KISAN (demo record)", "status": "EKYC_PENDING" }
+  },
+  {
+    "id": "demo-farmer-005",
+    "displayName": "Demo Farmer E",
+    "demoPhone": "TEST-0005",
+    "district": "Puri (demo)",
+    "state": "Odisha",
+    "preferredLanguage": "or",
+    "demoOtp": "1357",
+    "nationalScheme": { "schemeId": "national", "schemeName": "PM-KISAN (demo record)", "status": "NOT_RELEASED" }
+  }
+]
