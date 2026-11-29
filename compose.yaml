@@ -6,3 +6,9 @@ services:
     env_file:
       - path: .env.local
         required: false
+    # Inside the container 127.0.0.1 is the container itself, so reach the host's Studio and speech service.
+    environment:
+      VAANI_STUDIO_URL: http://host.docker.internal:8792
+      VAANI_LOCAL_AI_URL: http://host.docker.internal:8793
+    volumes:
+      - ~/.vaani:/root/.vaani:ro # service token
