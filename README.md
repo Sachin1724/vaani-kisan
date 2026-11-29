@@ -13,6 +13,8 @@ npm install
 npm run dev          # open http://localhost:3000
 ```
 
+Or with Docker: `docker compose up --build`, then open http://localhost:3000. Optional keys are read from `.env.local` (see `.env.example`).
+
 Production build: `npm run build && npm start`. It works offline: the call logic runs in the browser and Vaani's voice comes from the bundled voice pack in `public/voice/`.
 
 ## Try a call
@@ -71,6 +73,15 @@ npx tsx scripts/check-voice-pack.mts http://localhost:3000   # every line of a d
 - **Sambalpuri:** no hand-written text yet (ADR-007). With a Gemini key the lines are AI-worded and labelled; otherwise the app says the text is unavailable instead of falling back to standard Odia.
 - **10 more languages:** AI-worded at run time when a key is set.
 
+## Our own models and Vaani Studio
+
+Vaani is built on our own work, not only on third-party services:
+
+- **Our own speech and language models** for **Indian English** and **Odia**, including Odia dialects (for example Sambalpuri; see Language status).
+- **Vaani Studio**, our own voice studio, where Odia voices are recorded, cloned and saved. The app speaks through it when it is running (`VAANI_STUDIO_URL`), and the bundled voice pack in `public/voice/` was made with it.
+
+**Non-commercial use only.** The models, the voices and the voice pack are for research, education and non-commercial demos. Do not use them in a commercial product or service. The MIT licence below covers the source code only.
+
 ## Docs
 
 The specification is in [`docs/`](docs/): start with `PRODUCT_BRIEF.md` and `DEMO_SCRIPT.md`. Decisions that change the spec are in `docs/DECISIONS.md`.
@@ -87,4 +98,4 @@ public/voice/              voice pack
 
 ## Licence
 
-MIT. See [`LICENSE`](LICENSE).
+Code: MIT, see [`LICENSE`](LICENSE). Models, voices and voice pack: non-commercial use only (see above).
