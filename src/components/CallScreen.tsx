@@ -39,7 +39,7 @@ async function textHash(text: string): Promise<string> {
 const micAvailable = () => typeof navigator !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia);
 const MAX_HOLD_MS = 15_000; // a longer turn is cut off and sent
 // a line's audio can be kept when it holds no caller data: at most which scheme it is about
-const cacheable = (u: Utterance) => Object.keys(u.params ?? {}).every((k) => k === "schemeId");
+const cacheable = (u: Utterance) => !u.freeText && Object.keys(u.params ?? {}).every((k) => k === "schemeId");
 // lines that need record values (code, amount, scheme) are made during the call
 const FIXED_SKIP = new Set(["M03", "M04", "M05", "M06", "M07", "M08"]);
 
@@ -279,6 +279,7 @@ export function CallScreen() {
       if (step.session.state === "ENDED") { stopListening(); setCallStart(null); }
       if (step.say.length === 0) { setVoice("idle"); return; }
       const token = speakToken.current;
+      setVoice("speaking"); // keeps hands-free listening off until the line has been heard
       await speak(step.say, step.session.language, token);
       // results are read one at a time; once one has been heard, move to the next (or the callback offer)
       const state = sessionRef.current.state;
@@ -336,6 +337,22 @@ export function CallScreen() {
     const asked = heard?.intent === "CHANGE_LANGUAGE" ? heard.language ?? undefined : local.language;
     // the code itself is never kept on screen or in state: the transcript shows dots
     addEntry({ kind: "farmer", text: otpStep ? "• • • •" : text, mode, confidence, masked: otpStep, understood: heard ? { intent: heard.intent, english: heard.english, language: heard.language } : null });
+    // A question outside the payment check, asked while Vaani waits to hear what the caller wants:
+    // answered from the internet. The state machine is not involved; Vaani keeps listening after.
+    if (s.state === "AWAITING_INTENT" && heard?.intent === "OUT_OF_SCOPE" && !switchTo && !asked) {
+      const r = await fetch("/api/ai/answer", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ question: text, language: s.language }),
+      }).catch(() => null);
+      const body = r?.ok ? ((await r.json().catch(() => null)) as { text?: string } | null) : null;
+      if (sessionRef.current !== s) return;
+      if (body?.text) {
+        setVoice("speaking");
+        await speak([{ messageId: "M13", freeText: body.text }], s.language, speakToken.current);
+        return;
+      }
+    }
     dispatch({ type: "INPUT", text, mode, confidence, intent: heard?.intent, language: asked ?? switchTo });
   };
 
@@ -351,11 +368,11 @@ export function CallScreen() {
   };
 
   // Push to talk: record while held, then Vaani's own recogniser (on this machine) writes it down.
-  const holdToSpeak = async () => {
+  const holdToSpeak = async (handsFree = false) => {
     if (!liveSpeech || voice === "speaking" || recording.current) return;
     setNotice(null);
     try {
-      recording.current = await startRecording();
+      recording.current = await startRecording(handsFree ? (heard) => void releaseToSpeak(heard) : undefined);
     } catch {
       setNotice("Microphone permission was refused. Use the demo transcript or the keypad.");
       return;
@@ -364,11 +381,17 @@ export function CallScreen() {
     silenceTimer.current = setTimeout(() => void releaseToSpeak(), MAX_HOLD_MS);
   };
 
-  const releaseToSpeak = async () => {
+  const releaseToSpeak = async (heard = true) => {
     const rec = recording.current;
     if (!rec) return;
     recording.current = null;
     if (silenceTimer.current) clearTimeout(silenceTimer.current);
+    if (!heard) {
+      rec.cancel();
+      setVoice("idle");
+      dispatch({ type: "SILENCE" });
+      return;
+    }
     setVoice("processing");
     const s = sessionRef.current;
     const form = new FormData();
@@ -388,6 +411,15 @@ export function CallScreen() {
     }
     void sendText(body.transcript, "voice", body.confidence ?? null);
   };
+
+  // Hands-free: with Live speech on, Vaani listens by itself whenever it has finished speaking.
+  useEffect(() => {
+    const s = session.state;
+    if (!liveSpeech || voice !== "idle" || s === "IDLE" || s === "CALLING" || s === "ENDED") return;
+    const t = setTimeout(() => void holdToSpeak(true), 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveSpeech, voice, session.state]);
 
   const changeLanguage = (language: LanguageCode) => {
     const s = sessionRef.current;
@@ -439,8 +471,8 @@ export function CallScreen() {
           onStart={startCall}
           onEnd={endCall}
           onKey={pressKey}
-          onHoldStart={holdToSpeak}
-          onHoldEnd={releaseToSpeak}
+          onHoldStart={() => void holdToSpeak()}
+          onHoldEnd={() => void releaseToSpeak()}
         />
         <ConversationPanel entries={entries} session={session} />
         <DemoInspector

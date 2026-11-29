@@ -5,14 +5,28 @@
 
 export type Recording = { stop(): Promise<Blob>; cancel(): void };
 
-export async function startRecording(): Promise<Recording> {
+// Hands-free: onEnd fires once, when the caller has spoken and then paused (heard = true), or when
+// nothing was said for NO_SPEECH_MS (heard = false).
+const VOICE_RMS = 0.02, PAUSE_MS = 1200, NO_SPEECH_MS = 8000;
+
+export async function startRecording(onEnd?: (heard: boolean) => void): Promise<Recording> {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
   const ctx = new AudioContext();
   const source = ctx.createMediaStreamSource(stream);
   // ScriptProcessor is deprecated but needs no separate worklet file; fine for a push-to-talk clip
   const node = ctx.createScriptProcessor(4096, 1, 1);
   const chunks: Float32Array[] = [];
-  node.onaudioprocess = (e) => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  const t0 = Date.now();
+  let lastVoice = 0, ended = false;
+  node.onaudioprocess = (e) => {
+    const x = new Float32Array(e.inputBuffer.getChannelData(0));
+    chunks.push(x);
+    if (!onEnd || ended) return;
+    const now = Date.now();
+    if (Math.sqrt(x.reduce((a, v) => a + v * v, 0) / x.length) > VOICE_RMS) lastVoice = now;
+    const heard = lastVoice > 0;
+    if (heard ? now - lastVoice > PAUSE_MS : now - t0 > NO_SPEECH_MS) { ended = true; onEnd(heard); }
+  };
   source.connect(node);
   node.connect(ctx.destination);
 

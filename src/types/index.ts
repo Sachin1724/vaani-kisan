@@ -54,7 +54,8 @@ export type LanguagePack = {
 
 // What Vaani says: a message ID plus the record values it needs. Rendered per language at display
 // time, so "change language" replays the same meaning.
-export type Utterance = { messageId: MessageId; params?: Record<string, string> };
+// freeText: an open answer worded at run time (never a reviewed line); messageId is then only a placeholder
+export type Utterance = { messageId: MessageId; params?: Record<string, string>; freeText?: string };
 
 export type ConversationState =
   | "IDLE" | "CALLING" | "AWAITING_INTENT" | "OTP_REQUESTED" | "OTP_CAPTURED" | "OTP_CONFIRMATION"

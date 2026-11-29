@@ -46,6 +46,7 @@ function spokenParams(language: LanguageCode, params: Record<string, string> = {
 
 // null when the line has no text in this language (nothing to speak).
 export function spokenText(utt: Utterance, language: LanguageCode, kit: NumberKit, ai?: AiPhrasing | null): string | null {
+  if (utt.freeText) return utt.freeText;
   const msg = LANGUAGE_PACKS[language].messages[utt.messageId];
   const template = msg.text ?? ai?.messages[utt.messageId] ?? null;
   if (!template) return null;

@@ -186,3 +186,33 @@ out stretched and garbled.
   test answers right.
 - Without the speech service the app still works: typed transcript and
   keypad.
+
+## ADR-014 --- Open questions are answered from the internet, hands-free listening
+
+**Decision:**
+- **Open answers:** when Vaani is waiting to hear what the caller wants
+  (`AWAITING_INTENT`) and the caller asks something outside the payment
+  check, `/api/ai/answer` asks Gemini (with Google Search) for two short
+  spoken sentences in the caller's language. The state machine is not
+  involved and the call stays in the same state.
+- **Not sent:** only the question text goes out. Questions containing
+  3 or more digits are refused, and no farmer record, code or phone
+  number is ever included. Answers never say whether the caller's own
+  payment arrived.
+- **No search quota (429):** the answer falls back to general knowledge
+  and the model is told to decline anything live (weather, prices, news).
+- **Hands-free:** with Live speech on, Vaani listens by itself after it
+  finishes speaking. A 1.2 s pause ends the turn; 8 s of silence counts
+  as the existing `SILENCE` event.
+
+**Reason:** The caller must be able to talk without touching the screen,
+and a farmer asking something else should get an answer, not "I can only
+help with Kisan payments".
+
+**Consequence:**
+- Open answers are AI-worded and unreviewed, an exception to the fixed
+  reviewed message set (ADR-001). They are labelled "AI, unreviewed" on
+  screen, never recorded as clips and never cached.
+- Without `GEMINI_API_KEY` or Live speech, behaviour is unchanged: the
+  fixed "can only help with Kisan payments" line.
+- No barge-in: the microphone is off while Vaani speaks.

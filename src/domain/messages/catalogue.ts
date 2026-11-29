@@ -148,6 +148,9 @@ function formatDate(iso: string, locale: string): string {
 
 export function renderMessage(utt: Utterance, language: LanguageCode, ai?: AiPhrasing | null): RenderedMessage {
   const pack = LANGUAGE_PACKS[language];
+  if (utt.freeText) {
+    return { id: utt.messageId, language, text: utt.freeText, aiPhrased: true, english: "Open answer from the internet (AI, unreviewed)", audioPath: null, reviewStatus: pack.reviewStatus };
+  }
   const msg = pack.messages[utt.messageId];
   const aiText = msg.text === null ? ai?.messages[utt.messageId] ?? null : null;
   const hasAudio = Boolean(recorded[language]?.includes(utt.messageId)) && !utt.params?.amount && !utt.params?.digits;
